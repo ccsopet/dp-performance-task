@@ -30,10 +30,7 @@ export const ProgramResults = ({ filteredPrograms }) => {
 
         <div className=" grid grid-cols-1 md:grid-cols-3  w-[90vw] md:w-full max-w-[1296px]  gap-5 md:gap-[24px] pb-[104px] w-[80vw] pb-[104px] ">
           {filteredPrograms.map((program, key) => {
-            return (
-
-             <ProgamCard program={program} />
-            );
+            return <ProgamCard program={program} key={key}/>;
           })}
         </div>
       </div>

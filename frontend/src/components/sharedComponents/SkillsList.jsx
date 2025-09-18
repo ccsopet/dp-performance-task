@@ -30,8 +30,8 @@ export const SkillsList = ({ program, skills ,admin, list, setList, setOptions, 
     return (
       <div className="flex flex-row w-full ">
           <div className="flex flex-col text-center gap-[48px]">
-            {skills.map((skill, index) => (
-            <div className="flex flex-row justify-start items-center gap-2">
+            {skills.map((skill, index, key) => (
+            <div className="flex flex-row justify-start items-center gap-2" key={key}>
               <svg  className="h-[25px] w-[10%] fill-tkh-grayscale-5 hover:fill-tkh-brand-tangerine-5 transition ease-in-out duration-300 " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" onClick={(e) => { deleteSkill(skill)}}>
                         <path fil fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3ZM1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12Z" />
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M15.7071 8.29289C16.0976 8.68342 16.0976 9.31658 15.7071 9.70711L9.70711 15.7071C9.31658 16.0976 8.68342 16.0976 8.29289 15.7071C7.90237 15.3166 7.90237 14.6834 8.29289 14.2929L14.2929 8.29289C14.6834 7.90237 15.3166 7.90237 15.7071 8.29289Z" />
@@ -130,7 +130,7 @@ export const SkillsList = ({ program, skills ,admin, list, setList, setOptions, 
       <div className="flex flex-row w-full ">
           <div className="flex flex-col text-center gap-[48px]">
             {skills.map((skill, index) => (
-            <div className="flex flex-row justify-start items-center gap-2">
+            <div className="flex flex-row justify-start items-center gap-2" key={index}>
                 <div className="svg-wrapper">
                     
                     <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 78 79" fill="none" className="z-[20]">

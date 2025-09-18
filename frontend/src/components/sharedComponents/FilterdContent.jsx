@@ -9,8 +9,8 @@ function Items({ currentItems }) {
   return (
     <>
       {currentItems &&
-        currentItems.map((item) => (
-          <FeaturedCard data={item}/>
+        currentItems.map((item, key) => (
+          <FeaturedCard data={item} key={key}/>
         ))}
     </>
   );

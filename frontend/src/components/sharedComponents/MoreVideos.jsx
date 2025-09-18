@@ -35,10 +35,8 @@ export const  MoreVideos = ({ data }) => {
                More Videos Like This
               </h1>
               <div className=" grid grid-cols-1 md:grid-cols-3 mt-[40px] gap-[24px] pb-[104px] w-[80vw] place-content-center">
-              {videos.map((video, key) => {
-                if (key < 3) {
-                  return <VideoCard video={video} />;
-                }
+              {videos.slice(0, 3).map((video, key) => {
+                return <VideoCard video={video} key={key} />;
               })}
             </div>
              

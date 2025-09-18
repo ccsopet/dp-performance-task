@@ -22,6 +22,7 @@ export const PartnersOfBxdp = ({ partnersList}) => {
                   onClick={() =>
                     navigate(`/partners_page/partnerProfile/${partner.org_id}`)
                   }
+                  key={key}
                 >
                   <img
                     src={partner.logo_url}

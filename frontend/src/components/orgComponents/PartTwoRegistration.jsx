@@ -62,12 +62,12 @@ export const PartTwoRegistration = ({
   const handleChangeWebsite = (e) => {
     const { name, value } = e.target;
     if (value.includes("https") || value.includes("http")) {
-      return setFormData({
+      setFormData({
         ...formData,
         website: value.toLowerCase(),
       });
     } else {
-      return setFormData({
+      setFormData({
         ...formData,
         website: "https://" + value.toLowerCase(),
       });

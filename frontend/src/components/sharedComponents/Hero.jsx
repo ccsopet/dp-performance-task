@@ -104,7 +104,7 @@ export const Hero = ({title,text,img,page,page2,btn_text,btn_text2,backgraound,l
               <div className="flex flex-row w-4/5 justify-between">
                 <div className="flex flex-row justify-self-start gap-[8px]">
                   {social_media.map((item) => (
-                    <div className={`flex justify-center items-center rounded-full p-2 h-[44px] w-[44px] hover:scale-110 transition ease-in-out duration-900 ${item.name === "YouTube" ? "bg-[#FFFF]" : "bg-[#FFFF]/[.05]"}`}>
+                    <div className={`flex justify-center items-center rounded-full p-2 h-[44px] w-[44px] hover:scale-110 transition ease-in-out duration-900 ${item.name === "YouTube" ? "bg-[#FFFF]" : "bg-[#FFFF]/[.05]"}`} key={item.name}>
                       <a href={item.url} key={item.name}>
                         <img src={item.icon} alt={item.name} />
                       </a>

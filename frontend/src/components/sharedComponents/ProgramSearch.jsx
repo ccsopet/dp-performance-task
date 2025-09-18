@@ -6,9 +6,8 @@ function Items({ currentItems }) {
   return (
     <>
       {currentItems &&
-        currentItems.map((item) => (
-          
-          <ProgramCard program={item.data}/>
+        currentItems.map((item, key) => (
+          <ProgramCard program={item.data} key={key}/>
         ))}
     </>
   );

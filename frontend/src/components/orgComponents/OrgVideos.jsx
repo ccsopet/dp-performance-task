@@ -31,7 +31,7 @@ export const OrgVideos = ({ videos }) => {
           <div className="flex flex-col justify-center items-center px-0 pt-0 pb-[104px]">
             <div className="mt-8 md:mt-[40px]  flex justify-center gap-4 w-fit overflow-x-auto no-scrollbar">
               {videos.map((video) => (
-                <VideoCard video={video} />
+                <VideoCard video={video} key={video.id} />
               ))}
             </div>
           </div>

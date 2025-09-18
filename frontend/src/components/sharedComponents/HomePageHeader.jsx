@@ -53,7 +53,7 @@ export const HomePageHeader = () => {
             </button>
             <div className="flex flex-row gap-[24px] mb-[40px]">
                 {whatWeDo.map((item, index) => (
-                <div className="flex flex-col items-center justify-between gap-[16px] ">
+                <div className="flex flex-col items-center justify-between gap-[16px] " key={index}>
                     <h1 className="text-[16px] font-[700]">{item.whatWeDoTitle}</h1>
                     <div className="flex flex-row">
 

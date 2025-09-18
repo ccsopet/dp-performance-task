@@ -93,7 +93,7 @@ const BxdpRequestsView = ({ type,setPrograms,setSkills,handleOrgFormRendering,ha
               <div class="text-sm font-medium text-center">
                   <ul class="grid grid-cols-4 -mb-px d-inline">
                     {buttons.map((button, index) => (
-                      <li className="mr-3 text-xl flex items-center">
+                      <li className="mr-3 text-xl flex items-center" key={index}>
                         <a className={
                             "inline-flex font-[700] capitalize items-center p-4  rounded-t-lg " +
                             (activeButton == button

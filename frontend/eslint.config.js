@@ -30,8 +30,6 @@ export default defineConfig([
       "react/react-in-jsx-scope": "off",
       // Using TS or centralized prop validation elsewhere
       "react/prop-types": "off",
-      // Many legacy components map without keys; disable for now
-      "react/jsx-key": "off",
     },
   },
 ]);

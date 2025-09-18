@@ -28,7 +28,7 @@ export const EventTags = ({ event,admin, list, setList, setOptions, handleTagFor
           
           {event.tags.map((tag, key) => {
             return (
-              <div className="flex justify-start gap-1 items-center">
+              <div className="flex justify-start gap-1 items-center" key={key}>
               {event.tags.length>1&&(
                 <svg  className="h-[25px] w-[25px] fill-tkh-grayscale-5 hover:fill-tkh-brand-tangerine-5 transition ease-in-out duration-300 " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" onClick={(e) => { deleteTag(tag)}}>
                   <path fil fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3ZM1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12Z" />
@@ -62,7 +62,7 @@ export const EventTags = ({ event,admin, list, setList, setOptions, handleTagFor
         <div className="flex flex-row  gap-3 flex-wrap">
           
           {event.tags.map((tag, key) => {
-            return <span class=" bg-tkh-grayscale-4 break-keep text-nowrap rounded text-[20] font-medium  px-2.5 py-0.5">{tag.name}</span>
+            return <span class=" bg-tkh-grayscale-4 break-keep text-nowrap rounded text-[20] font-medium  px-2.5 py-0.5" key={key}>{tag.name}</span>
           })}
         </div>
         

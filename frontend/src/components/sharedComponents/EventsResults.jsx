@@ -31,7 +31,7 @@ export const EventsResults = ({ filteredEvents }) => {
         <div iv className=" grid grid-cols-1 md:grid-cols-3  w-[90vw] md:w-full max-w-[1296px]  gap-5 md:gap-[24px] pb-[104px] w-[80vw] pb-[104px] ">
           {filteredEvents.map((event, key) => {
             return (
-              <EventCard event={event} />
+              <EventCard event={event} key={key} />
             );
           })}
         </div>

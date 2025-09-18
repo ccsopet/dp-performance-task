@@ -10,8 +10,8 @@ function Items({ currentItems }) {
   return (
     <>
       {currentItems &&
-        currentItems.map((item) => (
-          <VideoCard video={item}/>
+        currentItems.map((item, key) => (
+          <VideoCard video={item} key={key}/>
         ))}
     </>
   );

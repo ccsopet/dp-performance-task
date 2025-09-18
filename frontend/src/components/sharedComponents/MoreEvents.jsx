@@ -35,10 +35,8 @@ export const  MoreEvents = ({ data }) => {
                More Events Like This
               </h1>
               <div className=" grid grid-cols-1 md:grid-cols-3 mt-[40px] gap-[24px] pb-[104px] w-[80vw] place-content-center">
-              {events.map((event, key) => {
-                if (key < 3) {
-                  return <EventCard event={event} />;
-                }
+              {events.slice(0, 3).map((event, key) => {
+                  return <EventCard event={event} key={key} />;
               })}
             </div>
              

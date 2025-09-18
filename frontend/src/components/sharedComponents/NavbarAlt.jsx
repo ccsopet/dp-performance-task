@@ -357,28 +357,18 @@ const Navbar = () => {
           </div>
           <Popover.Group as="nav" className="hidden lg:flex space-x-10">
             {navigation.map((item) => (
-              // <NavLink
-              //   name={item.name}
-              //   to={item.to}
-              //   className={
-              //     currentPath == item.to
-              //       ? "text-base font-semibold text-[black] hover:text-tkh-brand-tangerine-5 active:text-tkh-brand-tangerine-5 "
-              //       : "text-base font-semibold text-[#fff] hover:text-[black] active:text-[balck]"
-              //   }
-              // >
-              //   {item.name}
-              // </NavLink>
-              <a name={item.name}
-                href={ item.to}
+              <NavLink
+                name={item.name}
+                to={item.to}
                 className={
                   currentPath == item.to
                     ? "text-base font-semibold text-[black] hover:text-tkh-brand-tangerine-5 active:text-tkh-brand-tangerine-5 "
                     : "text-base font-semibold text-[#fff] hover:text-[black] active:text-[balck]"
-                } 
+                }
+                key={key}
               >
                 {item.name}
-                
-              </a>
+              </NavLink>
             ))}
           </Popover.Group>
           {renderLoggedInNav()}
@@ -417,7 +407,7 @@ const Navbar = () => {
                 </div>
                 <div className="mt-6">
                   <nav className="grid grid-cols-1 gap-7">
-                    {navigation.map((item) => (
+                    {navigation.map((item, key) => (
                      <NavLink
                         name={item.name}
                         to={item.to}
@@ -426,6 +416,7 @@ const Navbar = () => {
                             ? "text-base font-medium text-tkh-brand-tangerine-5 hover:text-tkh-brand-tangerine-5 active:text-tkh-brand-tangerine-5 "
                             : "text-base font-medium text-[#3E4265] hover:text-tkh-brand-tangerine-5 active:text-tkh-brand-tangerine-5"
                         }
+                        key={key}
                       >
                         {item.name}
                       </NavLink>

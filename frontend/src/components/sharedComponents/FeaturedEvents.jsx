@@ -18,7 +18,7 @@ export const FeaturedEvents = ({
           <div className=" grid grid-cols-1 md:grid-cols-3 mt-[40px] w-[90vw] md:w-full max-w-[1296px]  gap-5 md:gap-[24px] pb-[104px] w-[80vw] pb-[104px] ">
           {highlightList.slice(0, 3).map((highlight, key) => {
             return (
-              <EventCard event={highlight} />
+              <EventCard event={highlight} key={key} />
             );
           })}
         </div>

@@ -30,9 +30,9 @@ export const EventDetailBody = ({ event }) => {
             <div className="flex flex-col justify-center items-center lg:items-start md:gap-2 xl:gap-2 lg:text-start mx-5 xl:h-36 md:w-2/3 xl:w-2/3 w-full">
               <h3 className="text-2xl xl:text-3xl font-semibold">Date(s)</h3>
               
-              {event.event_days.map((day) => {
+              {event.event_days.map((day, key) => {
                 return (
-                 <p className="text-md md:text-xl pb-3">
+                 <p className="text-md md:text-xl pb-3" key={key}>
                    {moment(day.date).format("MMMM Do YYYY")}{" "}
                   </p>
                 );
@@ -49,9 +49,9 @@ export const EventDetailBody = ({ event }) => {
 
             <div className="flex flex-col justify-center items-center lg:items-start md:gap-2 xl:gap-2 lg:text-start mx-5 xl:h-36 md:w-2/3 xl:w-2/3 w-full">
               <h3 className="text-2xl xl:text-3xl font-semibold">Time(s)</h3>
-              { event.event_days.map((day)=>{
+              { event.event_days.map((day, key)=>{
                 return(
-                  <p className="text-md md:text-xl pb-3">
+                  <p className="text-md md:text-xl pb-3" key={key}>
                     {moment(day.date).format("ddd")}{" "} : {day.start_time} - {day.end_time}
                   </p>
 

@@ -18,7 +18,7 @@ export const FeaturedPrograms = ({
           <div className=" grid grid-cols-1 md:grid-cols-3 mt-[40px] w-[90vw] md:w-full max-w-[1296px]  gap-5 md:gap-[24px] pb-[104px]">
             {highlightList.slice(0, 3).map((highlight, key) => {
               return (
-                <ProgamCard program={highlight} />
+                <ProgamCard program={highlight} key={key} />
               );
             })}
           </div>

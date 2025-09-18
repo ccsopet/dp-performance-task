@@ -113,7 +113,7 @@ const StaffList = ({handleStaffFormRendering, staff}) => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
       {staff.filter(staff => staff.is_user == false ).map((user, key) => (
-        <div className="flex text-start drop-shadow bg-[#ffff] rounded items-center justify-center cursor-pointer">
+        <div className="flex text-start drop-shadow bg-[#ffff] rounded items-center justify-center cursor-pointer" key={key}>
           <div className="flex drop-shadow-card-2 items-center space-x-4 w-full  p-5">
             <div className="flex-shrink-0 items-center w-9 h-9 justify-center border rounded shadow-sm">
               {user.imageUrl ? (

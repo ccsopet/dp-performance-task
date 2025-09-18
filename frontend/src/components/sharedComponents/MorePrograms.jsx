@@ -24,10 +24,8 @@ export const  MorePrograms = ({ data }) => {
              More Programs Like This
             </h1>
             <div className=" grid grid-cols-1 md:grid-cols-3 mt-[40px] gap-[24px] pb-[104px] w-[80vw]">
-            {programs.map((program, key) => {
-              if (key < 3) {
-                return <ProgramCard program={program} />;
-              }
+            {programs.slice(0, 3).map((program, key) => {
+              return <ProgramCard program={program} key={key} />;
             })}
           </div>
            
