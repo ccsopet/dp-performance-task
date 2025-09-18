@@ -1333,7 +1333,7 @@ const loginUser = async (req, res) => {
       first_name: user.first_name,
       last_name: user.last_name,
       img:user,
-      profile_cofirmed:user.profile_cofirmed,
+      profile_confirmed:user.profile_confirmed,
       zipcode: user.zipcode,
       password_reset_required: user.password_reset_required,
       is_approved: user.is_approved,
