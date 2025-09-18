@@ -18,15 +18,15 @@ const activateProgramSlice = createSlice({
     programStatus: null,
   },
 
-  extraReduscers: {
-    [programActiveStatus.pending]: (state, action) => {
+  extraReducers: {
+    [programActiveStatus.pending]: (state) => {
       state.status = "loading";
     },
     [programActiveStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.programStatus = payload;
     },
-    [programActiveStatus.rejected]: (state, action) => {
+    [programActiveStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

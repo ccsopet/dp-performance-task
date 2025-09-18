@@ -17,14 +17,14 @@ const featureOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [orgFeatureStatus.pending]: (state, action) => {
+    [orgFeatureStatus.pending]: (state) => {
       state.status = "loading";
     },
     [orgFeatureStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.editStatus = payload;
     },
-    [orgFeatureStatus.rejected]: (state, action) => {
+    [orgFeatureStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

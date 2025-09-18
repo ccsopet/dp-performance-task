@@ -17,14 +17,14 @@ const eventApprovalStatusSlice = createSlice({
   },
 
   extraReduscers: {
-    [eventRejectionStatus.pending]: (state, action) => {
+    [eventRejectionStatus.pending]: (state) => {
       state.status = "loading";
     },
     [eventRejectionStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.approvalStatus = payload;
     },
-    [eventRejectionStatus.rejected]: (state, action) => {
+    [eventRejectionStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

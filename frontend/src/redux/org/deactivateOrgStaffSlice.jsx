@@ -17,14 +17,14 @@ const deactivateOrgStaffSlice = createSlice({
   },
 
   extraReducers: {
-    [changeActiveToDeactive.pending]: (state, action) => {
+    [changeActiveToDeactive.pending]: (state) => {
       state.status = "loading";
     },
     [changeActiveToDeactive.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeActiveToDeactive.rejected]: (state, action) => {
+    [changeActiveToDeactive.rejected]: (state) => {
       state.status = "failed";
     },
   },

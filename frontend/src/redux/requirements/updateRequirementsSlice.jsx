@@ -81,10 +81,10 @@ const updateRequirementsSlice = createSlice({
 
   extraReducers: {
     // Program Requirements
-    [changeProgramRequirements.pending]: (state, action) => {
+    [changeProgramRequirements.pending]: (state) => {
       state.programRequirementsStatus = "loading";
     },
-    [changeProgramRequirements.fulfilled]: (state, { payload }) => {
+    [changeProgramRequirements.fulfilled]: (state) => {
       state.programRequirementsStatus = "success";
     },
     [changeProgramRequirements.rejected]: (state, action) => {
@@ -93,10 +93,10 @@ const updateRequirementsSlice = createSlice({
     },
 
     // Event Requirements
-    [changeEventRequirements.pending]: (state, action) => {
+    [changeEventRequirements.pending]: (state) => {
       state.eventRequirementsStatus = "loading";
     },
-    [changeEventRequirements.fulfilled]: (state, { payload }) => {
+    [changeEventRequirements.fulfilled]: (state) => {
       state.eventRequirementsStatus = "success";
     },
     [changeEventRequirements.rejected]: (state, action) => {
@@ -105,10 +105,10 @@ const updateRequirementsSlice = createSlice({
     },
 
     // Resource Requirements
-    [changeResourceRequirements.pending]: (state, action) => {
+    [changeResourceRequirements.pending]: (state) => {
       state.resourceRequirementsStatus = "loading";
     },
-    [changeResourceRequirements.fulfilled]: (state, { payload }) => {
+    [changeResourceRequirements.fulfilled]: (state) => {
       state.resourceRequirementsStatus = "success";
     },
     [changeResourceRequirements.rejected]: (state, action) => {
@@ -117,10 +117,10 @@ const updateRequirementsSlice = createSlice({
     },
 
     // Generic Requirements
-    [changeRequirements.pending]: (state, action) => {
+    [changeRequirements.pending]: (state) => {
       state.status = "loading";
     },
-    [changeRequirements.fulfilled]: (state, { payload }) => {
+    [changeRequirements.fulfilled]: (state) => {
       state.status = "success";
     },
     [changeRequirements.rejected]: (state, action) => {

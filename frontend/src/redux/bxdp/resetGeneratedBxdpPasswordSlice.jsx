@@ -38,14 +38,14 @@ const changeGeneratedPasswordBxdpSlice = createSlice({
   },
 
   extraReducers: {
-    [changeGeneratedPasswordBxdp.pending]: (state, action) => {
+    [changeGeneratedPasswordBxdp.pending]: (state) => {
       state.status = "loading";
     },
     [changeGeneratedPasswordBxdp.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.editStatus = payload;
     },
-    [changeGeneratedPasswordBxdp.rejected]: (state, action) => {
+    [changeGeneratedPasswordBxdp.rejected]: (state) => {
       state.status = "failed";
     },
   },

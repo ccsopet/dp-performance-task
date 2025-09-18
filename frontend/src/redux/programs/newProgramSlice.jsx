@@ -70,14 +70,14 @@ const newProgramSlice = createSlice({
   initialState: { status: null, program: null },
 
   extraReducers: {
-    [createProgram.pending]: (state, action) => {
+    [createProgram.pending]: (state) => {
       state.status = "loading...";
     },
     [createProgram.fulfilled]: (state, action) => {
       state.status = "success";
       state.program = action.payload;
     },
-    [createProgram.rejected]: (state, action) => {
+    [createProgram.rejected]: (state) => {
       state.status = "failed";
     },
   },

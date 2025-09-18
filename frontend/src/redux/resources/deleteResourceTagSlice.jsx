@@ -23,14 +23,14 @@ const deleteResourceTagSlice = createSlice({
   },
 
   extraReducers: {
-    [removeTagFromResource.pending]: (state, action) => {
+    [removeTagFromResource.pending]: (state) => {
       state.status = "loading";
     },
     [removeTagFromResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.deletedTag = payload;
     },
-    [removeTagFromResource.rejected]: (state, action) => {
+    [removeTagFromResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

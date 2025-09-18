@@ -15,21 +15,21 @@ export const getAllPartners = createAsyncThunk(
   }
 );
 
-const getAllOrgsSlice = createSlice({
+const getAllPartnersSlice = createSlice({
   name: "fetchAllPartners",
   initialState: {
     status: null,
   },
 
   extraReducers: {
-    [getAllPartners.pending]: (state, action) => {
+    [getAllPartners.pending]: (state) => {
       state.status = "loading";
     },
     [getAllPartners.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.partners = payload;
     },
-    [getAllPartners.rejected]: (state, action) => {
+    [getAllPartners.rejected]: (state) => {
       state.status = "failed";
     },
   },

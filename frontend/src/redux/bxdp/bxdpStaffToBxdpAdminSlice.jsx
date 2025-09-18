@@ -24,14 +24,14 @@ const userToBxdpAdminSlice = createSlice({
   },
 
   extraReducers: {
-    [changeUserToBxdpAdmin.pending]: (state, action) => {
+    [changeUserToBxdpAdmin.pending]: (state) => {
       state.status = "loading";
     },
     [changeUserToBxdpAdmin.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeUserToBxdpAdmin.rejected]: (state, action) => {
+    [changeUserToBxdpAdmin.rejected]: (state) => {
       state.status = "failed";
     },
   },

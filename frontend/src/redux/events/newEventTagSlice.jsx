@@ -21,14 +21,14 @@ const newEventTagSlice = createSlice({
   initialState: { status: null, event_tag: null },
 
   extraReducers: {
-    [createEventTag.pending]: (state, action) => {
+    [createEventTag.pending]: (state) => {
       state.status = "loading...";
     },
     [createEventTag.fulfilled]: (state, action) => {
       state.status = "success";
       state.event_tag = action.payload;
     },
-    [createEventTag.rejected]: (state, action) => {
+    [createEventTag.rejected]: (state) => {
       state.status = "failed";
     },
   },

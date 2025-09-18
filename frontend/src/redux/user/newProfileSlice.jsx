@@ -36,14 +36,14 @@ const newProfileSlice = createSlice({
   initialState: { status: null, profile: null },
 
   extraReducers: {
-    [createProfile.pending]: (state, action) => {
+    [createProfile.pending]: (state) => {
       state.status = "loading...";
     },
     [createProfile.fulfilled]: (state, action) => {
       state.status = "success";
       state.profile = action.payload;
     },
-    [createProfile.rejected]: (state, action) => {
+    [createProfile.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -17,14 +17,14 @@ const editOrgAdminStatusSlice = createSlice({
   },
 
   extraReducers: {
-    [updateOrgAdminStatus.pending]: (state, action) => {
+    [updateOrgAdminStatus.pending]: (state) => {
       state.status = "loading";
     },
     [updateOrgAdminStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgAdminStatus = payload;
     },
-    [updateOrgAdminStatus.rejected]: (state, action) => {
+    [updateOrgAdminStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

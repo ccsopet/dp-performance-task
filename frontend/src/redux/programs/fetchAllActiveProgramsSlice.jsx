@@ -18,14 +18,14 @@ const getAllActiveProgramsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllActivePrograms.pending]: (state, action) => {
+    [getAllActivePrograms.pending]: (state) => {
       state.status = "loading";
     },
     [getAllActivePrograms.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.program = payload;
     },
-    [getAllActivePrograms.rejected]: (state, action) => {
+    [getAllActivePrograms.rejected]: (state) => {
       state.status = "failed";
     },
   },

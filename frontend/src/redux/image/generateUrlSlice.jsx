@@ -13,14 +13,14 @@ const generateUrlSlice = createSlice({
   },
 
   extraReducers: {
-    [generateUrl.pending]: (state, action) => {
+    [generateUrl.pending]: (state) => {
       state.status = "loading";
     },
     [generateUrl.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.url = payload;
     },
-    [generateUrl.rejected]: (state, action) => {
+    [generateUrl.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -20,14 +20,14 @@ const applySlice = createSlice({
   initialState: { status: null, application: null },
 
   extraReducers: {
-    [newApplicant.pending]: (state, action) => {
+    [newApplicant.pending]: (state) => {
       state.status = "loading...";
     },
     [newApplicant.fulfilled]: (state, action) => {
       state.status = "success";
       state.application = action.payload;
     },
-    [newApplicant.rejected]: (state, action) => {
+    [newApplicant.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -1,10 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import userLoginReducer from "./user/userLoginSlice";
-import activateOrgStaffReducer from "./org/activateOrgStaffSlice";
+// import activateOrgStaffReducer from "./org/activateOrgStaffSlice";
 import activateOrgReducer from "./org/activateOrgSlice"
-import deactivateOrgStaffReducer from "./org/deactivateOrgStaffSlice";
-import activateBxdpStaffReducer from "./bxdp/activateBxdpStaffSlice";
-import deactivateBxdpStaffReducer from "./bxdp/deactivateBxdpStaffSlice";
+// import deactivateOrgStaffReducer from "./org/deactivateOrgStaffSlice";
+// import activateBxdpStaffReducer from "./bxdp/activateBxdpStaffSlice";
+// import deactivateBxdpStaffReducer from "./bxdp/deactivateBxdpStaffSlice";
 import newReportReducer from "./user/reportBugSlice"
 // import bxdpStaffSignUpReducer from "./bxdpStaffSignUpSlice";
 // import updateStaffMemberReducer from "./updateBXDPStaffSlice";

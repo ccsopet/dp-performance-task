@@ -17,14 +17,14 @@ const removeOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [removeOrg.pending]: (state, action) => {
+    [removeOrg.pending]: (state) => {
       state.status = "loading";
     },
     [removeOrg.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeOrg.rejected]: (state, action) => {
+    [removeOrg.rejected]: (state) => {
       state.status = "failed";
     },
   },

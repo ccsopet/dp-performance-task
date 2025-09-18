@@ -17,15 +17,15 @@ const programRejectionStatusSlice = createSlice({
     programStatus: null,
   },
 
-  extraReduscers: {
-    [programRejectionStatus.pending]: (state, action) => {
+  extraReducers: {
+    [programRejectionStatus.pending]: (state) => {
       state.status = "loading";
     },
     [programRejectionStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.programStatus = payload;
     },
-    [programRejectionStatus.rejected]: (state, action) => {
+    [programRejectionStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

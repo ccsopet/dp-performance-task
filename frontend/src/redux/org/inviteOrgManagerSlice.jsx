@@ -34,14 +34,14 @@ const orgManagerInviteStatusSlice = createSlice({
   },
 
   extraReducers: {
-    [orgManagerInviteStatus.pending]: (state, action) => {
+    [orgManagerInviteStatus.pending]: (state) => {
       state.status = "loading";
     },
     [orgManagerInviteStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgUserStatus = payload;
     },
-    [orgManagerInviteStatus.rejected]: (state, action) => {
+    [orgManagerInviteStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

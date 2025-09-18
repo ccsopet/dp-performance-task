@@ -23,14 +23,14 @@ const updateResourceSlice = createSlice({
   },
 
   extraReducers: {
-    [changeResource.pending]: (state, action) => {
+    [changeResource.pending]: (state) => {
       state.status = "loading";
     },
     [changeResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.updatedResource = payload;
     },
-    [changeResource.rejected]: (state, action) => {
+    [changeResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -22,14 +22,14 @@ const getUserListSlice = createSlice({
   },
 
   extraReducers: {
-    [getUserList.pending]: (state, action) => {
+    [getUserList.pending]: (state) => {
       state.status = "loading";
     },
     [getUserList.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.userList = payload;
     },
-    [getUserList.rejected]: (state, action) => {
+    [getUserList.rejected]: (state) => {
       state.status = "failed";
     },
   },

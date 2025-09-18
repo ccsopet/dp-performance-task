@@ -18,15 +18,15 @@ const featureProgramSlice = createSlice({
     programStatus: null,
   },
 
-  extraReduscers: {
-    [programFeatureStatus.pending]: (state, action) => {
+  extraReducers: {
+    [programFeatureStatus.pending]: (state) => {
       state.status = "loading";
     },
     [programFeatureStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.programStatus = payload;
     },
-    [programFeatureStatus.rejected]: (state, action) => {
+    [programFeatureStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

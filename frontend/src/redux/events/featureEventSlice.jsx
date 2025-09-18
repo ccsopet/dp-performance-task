@@ -17,14 +17,14 @@ const featureEventSlice = createSlice({
   },
 
   extraReduscers: {
-    [eventFeatureStatus.pending]: (state, action) => {
+    [eventFeatureStatus.pending]: (state) => {
       state.status = "loading";
     },
     [eventFeatureStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.featureStatus = payload;
     },
-    [eventFeatureStatus.rejected]: (state, action) => {
+    [eventFeatureStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

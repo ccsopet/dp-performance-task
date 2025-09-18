@@ -23,14 +23,14 @@ const deleteResourceSlice = createSlice({
   },
 
   extraReducers: {
-    [removeResource.pending]: (state, action) => {
+    [removeResource.pending]: (state) => {
       state.status = "loading";
     },
     [removeResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.deletedResource = payload;
     },
-    [removeResource.rejected]: (state, action) => {
+    [removeResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

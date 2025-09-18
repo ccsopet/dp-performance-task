@@ -17,14 +17,14 @@ const activateOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [orgActiveStatus.pending]: (state, action) => {
+    [orgActiveStatus.pending]: (state) => {
       state.status = "loading";
     },
     [orgActiveStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgActiveStatus = payload;
     },
-    [orgActiveStatus.rejected]: (state, action) => {
+    [orgActiveStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

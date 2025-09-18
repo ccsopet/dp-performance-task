@@ -23,14 +23,14 @@ const getAllBxdpSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllBxdpStaff.pending]: (state, action) => {
+    [getAllBxdpStaff.pending]: (state) => {
       state.status = "loading";
     },
     [getAllBxdpStaff.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.staff = payload;
     },
-    [getAllBxdpStaff.rejected]: (state, action) => {
+    [getAllBxdpStaff.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -58,7 +58,7 @@ const newEventSlice = createSlice({
   initialState: { status: null, event: null },
 
   extraReducers: {
-    [createEvent.pending]: (state, action) => {
+    [createEvent.pending]: (state) => {
       state.status = "loading...";
     },
     [createEvent.fulfilled]: (state, action) => {
@@ -66,7 +66,7 @@ const newEventSlice = createSlice({
       state.event = action.payload;
       console.log("did it")
     },
-    [createEvent.rejected]: (state, action) => {
+    [createEvent.rejected]: (state) => {
       state.status = "failed";
       console.log("bruh")
     },

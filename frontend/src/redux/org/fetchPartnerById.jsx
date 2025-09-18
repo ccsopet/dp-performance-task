@@ -14,14 +14,14 @@ const getPartnerByIdSlice = createSlice({
   initialState: { status: null },
 
   extraReducers: {
-    [getPartnerById.pending]: (state, action) => {
+    [getPartnerById.pending]: (state) => {
       state.status = "loading";
     },
     [getPartnerById.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.org = payload;
     },
-    [getPartnerById.rejected]: (state, action) => {
+    [getPartnerById.rejected]: (state) => {
       state.status = "failed";
     },
   },

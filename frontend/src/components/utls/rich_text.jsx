@@ -1,5 +1,4 @@
-import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export const Rich_Text = ({ formData, setFormData, type, errors, setErrors }) => {
   const [textareaValue, setTextareaValue] = useState(formData[type] || "");

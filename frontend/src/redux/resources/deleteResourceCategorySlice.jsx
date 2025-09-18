@@ -23,14 +23,14 @@ const deleteResourceCategorySlice = createSlice({
   },
 
   extraReducers: {
-    [removeCategoryFromResource.pending]: (state, action) => {
+    [removeCategoryFromResource.pending]: (state) => {
       state.status = "loading";
     },
     [removeCategoryFromResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.deletedCategory = payload;
     },
-    [removeCategoryFromResource.rejected]: (state, action) => {
+    [removeCategoryFromResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

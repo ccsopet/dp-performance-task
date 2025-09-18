@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchAllPrograms } from "../../services/programs/fetchAllPrograms";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getAllPrograms = createAsyncThunk(
   "fetchAllPrograms/getAllPrograms",
@@ -18,14 +17,14 @@ const getAllProgramsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllPrograms.pending]: (state, action) => {
+    [getAllPrograms.pending]: (state) => {
       state.status = "loading";
     },
     [getAllPrograms.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.programs = payload;
     },
-    [getAllPrograms.rejected]: (state, action) => {
+    [getAllPrograms.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -17,14 +17,14 @@ const activateBxdpStaffSlice = createSlice({
   },
 
   extraReducers: {
-    [changeDeactiveToActiveBxdp.pending]: (state, action) => {
+    [changeDeactiveToActiveBxdp.pending]: (state) => {
       state.status = "loading";
     },
     [changeDeactiveToActiveBxdp.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeDeactiveToActiveBxdp.rejected]: (state, action) => {
+    [changeDeactiveToActiveBxdp.rejected]: (state) => {
       state.status = "failed";
     },
   },

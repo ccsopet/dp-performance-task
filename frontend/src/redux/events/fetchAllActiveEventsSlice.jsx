@@ -18,14 +18,14 @@ const getAllActiveEventsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllActiveEvents.pending]: (state, action) => {
+    [getAllActiveEvents.pending]: (state) => {
       state.status = "loading";
     },
     [getAllActiveEvents.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.event = payload;
     },
-    [getAllActiveEvents.rejected]: (state, action) => {
+    [getAllActiveEvents.rejected]: (state) => {
       state.status = "failed";
     },
   },

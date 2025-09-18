@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchPartnersList } from "../../services/user/fetchPartnersList";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getPartnersList = createAsyncThunk(
   "fetchPartnersList/getPartnersList",
@@ -19,14 +18,14 @@ const getPartnersListSlice = createSlice({
   },
 
   extraReducers: {
-    [getPartnersList.pending]: (state, action) => {
+    [getPartnersList.pending]: (state) => {
       state.status = "loading";
     },
     [getPartnersList.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.partnersList = payload;
     },
-    [getPartnersList.rejected]: (state, action) => {
+    [getPartnersList.rejected]: (state) => {
       state.status = "failed";
     },
   },

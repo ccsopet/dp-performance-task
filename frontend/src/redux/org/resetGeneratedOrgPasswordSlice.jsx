@@ -40,14 +40,14 @@ const changeGeneratedPasswordOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [changeGeneratedPasswordOrg.pending]: (state, action) => {
+    [changeGeneratedPasswordOrg.pending]: (state) => {
       state.status = "loading";
     },
     [changeGeneratedPasswordOrg.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.editStatus = payload;
     },
-    [changeGeneratedPasswordOrg.rejected]: (state, action) => {
+    [changeGeneratedPasswordOrg.rejected]: (state) => {
       state.status = "failed";
     },
   },

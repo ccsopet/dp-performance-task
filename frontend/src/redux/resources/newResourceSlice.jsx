@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { newResource } from "../../services/resources/newResource";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const createResource = createAsyncThunk(
   "resource/newResource",
@@ -49,14 +48,14 @@ const newResourceSlice = createSlice({
   },
 
   extraReducers: {
-    [createResource.pending]: (state, action) => {
+    [createResource.pending]: (state) => {
       state.status = "loading";
     },
     [createResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.newResource = payload;
     },
-    [createResource.rejected]: (state, action) => {
+    [createResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

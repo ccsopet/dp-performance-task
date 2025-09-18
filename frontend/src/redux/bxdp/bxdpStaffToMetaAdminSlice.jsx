@@ -24,14 +24,14 @@ const userToMetaAdminSlice = createSlice({
   },
 
   extraReducers: {
-    [changeUserToMetaAdmin.pending]: (state, action) => {
+    [changeUserToMetaAdmin.pending]: (state) => {
       state.status = "loading";
     },
     [changeUserToMetaAdmin.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeUserToMetaAdmin.rejected]: (state, action) => {
+    [changeUserToMetaAdmin.rejected]: (state) => {
       state.status = "failed";
     },
   },

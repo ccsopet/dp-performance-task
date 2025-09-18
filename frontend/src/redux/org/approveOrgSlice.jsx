@@ -17,14 +17,14 @@ const orgApprovalStatusSlice = createSlice({
   },
 
   extraReducers: {
-    [orgApprovalStatus.pending]: (state, action) => {
+    [orgApprovalStatus.pending]: (state) => {
       state.status = "loading";
     },
     [orgApprovalStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgAdminStatus = payload;
     },
-    [orgApprovalStatus.rejected]: (state, action) => {
+    [orgApprovalStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

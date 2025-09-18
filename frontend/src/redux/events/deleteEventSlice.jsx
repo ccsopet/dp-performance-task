@@ -17,14 +17,14 @@ const removeEventSlice = createSlice({
   },
 
   extraReducers: {
-    [removeEvent.pending]: (state, action) => {
+    [removeEvent.pending]: (state) => {
       state.status = "loading";
     },
     [removeEvent.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeEvent.rejected]: (state, action) => {
+    [removeEvent.rejected]: (state) => {
       state.status = "failed";
     },
   },

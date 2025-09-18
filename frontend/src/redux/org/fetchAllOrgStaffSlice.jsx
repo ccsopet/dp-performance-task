@@ -22,14 +22,14 @@ const getAllOrgStaffSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllOrgStaff.pending]: (state, action) => {
+    [getAllOrgStaff.pending]: (state) => {
       state.status = "loading";
     },
     [getAllOrgStaff.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.staff = payload;
     },
-    [getAllOrgStaff.rejected]: (state, action) => {
+    [getAllOrgStaff.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -34,7 +34,7 @@ const deleteCategorySlice = createSlice({
   },
 
   extraReducers: {
-    [removeCategory.pending]: (state, action) => {
+    [removeCategory.pending]: (state) => {
       state.status = "loading";
       state.error = null;
     },

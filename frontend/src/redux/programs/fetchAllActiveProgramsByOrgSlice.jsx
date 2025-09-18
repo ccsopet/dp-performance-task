@@ -18,7 +18,7 @@ const getAllActiveProgramsByOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllActiveProgramsByOrg.pending]: (state, action) => {
+    [getAllActiveProgramsByOrg.pending]: (state) => {
       state.status = "loading";
     },
     [getAllActiveProgramsByOrg.fulfilled]: (state, { payload }) => {
@@ -28,7 +28,7 @@ const getAllActiveProgramsByOrgSlice = createSlice({
      
     
     },
-    [getAllActiveProgramsByOrg.rejected]: (state, action) => {
+    [getAllActiveProgramsByOrg.rejected]: (state) => {
       state.status = "failed";
 
     },

@@ -1,19 +1,11 @@
-import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { Confirm } from "./confirm";
+import { useState } from "react";
 import { Edit } from "./edit/title";
 
 export const Title = ({ handleSubmit, text, formData, setFormData, setText, admin }) => {
-  const [modalRendered, isModalRendered] = useState(false);
   const [edit, setEdit] = useState(false);
-  function handleConfirmRendering(event) {
-    event.preventDefault();  
-    modalRendered ? isModalRendered(false) : isModalRendered(true);
-  }
-  function handleClick(event) {
+  function handleClick() {
     edit ? setEdit(false) : setEdit(true);
   }
-  const navigate = useNavigate();
 
   if (edit==true){
     return(
@@ -25,15 +17,6 @@ export const Title = ({ handleSubmit, text, formData, setFormData, setText, admi
   
   return (
      <div className="flex items-center gap-3 ">
-      {/*<Confirm 
-        handleConfirmRendering={handleConfirmRendering} 
-        modalRendered={modalRendered} 
-        title={title}
-        text={text}
-        btn_text={btn_text}
-        handleSubmit={handleSubmit}
-        formData={formData}
-      />*/}
       {admin== true &&(
         <svg  className="fill-[#fff] h-[24px] hover:fill-tkh-brand-tangerine-5 transition ease-in-out duration-300 " viewBox="0 0 24 24"  xmlns="http://www.w3.org/2000/svg"  onClick={(e) => { handleClick(e);}}>
           <path fill-rule="evenodd" clip-rule="evenodd" d="M4 5C3.73478 5 3.48043 5.10536 3.29289 5.29289C3.10536 5.48043 3 5.73478 3 6V20C3 20.2652 3.10536 20.5196 3.29289 20.7071C3.48043 20.8946 3.73478 21 4 21H18C18.2652 21 18.5196 20.8946 18.7071 20.7071C18.8946 20.5196 19 20.2652 19 20V14.66C19 14.1077 19.4477 13.66 20 13.66C20.5523 13.66 21 14.1077 21 14.66V20C21 20.7957 20.6839 21.5587 20.1213 22.1213C19.5587 22.6839 18.7957 23 18 23H4C3.20435 23 2.44129 22.6839 1.87868 22.1213C1.31607 21.5587 1 20.7957 1 20V6C1 5.20435 1.31607 4.44129 1.87868 3.87868C2.44129 3.31607 3.20435 3 4 3H9.34C9.89228 3 10.34 3.44772 10.34 4C10.34 4.55228 9.89228 5 9.34 5H4Z" />

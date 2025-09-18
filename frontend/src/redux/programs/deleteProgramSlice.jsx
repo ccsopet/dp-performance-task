@@ -17,14 +17,14 @@ const removeProgramSlice = createSlice({
   },
 
   extraReducers: {
-    [removeProgram.pending]: (state, action) => {
+    [removeProgram.pending]: (state) => {
       state.status = "loading";
     },
     [removeProgram.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeProgram.rejected]: (state, action) => {
+    [removeProgram.rejected]: (state) => {
       state.status = "failed";
     },
   },

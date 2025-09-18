@@ -23,14 +23,14 @@ const getAllApprovedOrgsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllApprovedOrgs.pending]: (state, action) => {
+    [getAllApprovedOrgs.pending]: (state) => {
       state.status = "loading";
     },
     [getAllApprovedOrgs.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgs = payload;
     },
-    [getAllApprovedOrgs.rejected]: (state, action) => {
+    [getAllApprovedOrgs.rejected]: (state) => {
       state.status = "failed";
     },
   },

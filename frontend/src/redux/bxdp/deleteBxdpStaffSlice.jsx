@@ -17,14 +17,14 @@ const removeBxdpStaffSlice = createSlice({
   },
 
   extraReducers: {
-    [removeBxdpStaff.pending]: (state, action) => {
+    [removeBxdpStaff.pending]: (state) => {
       state.status = "loading";
     },
     [removeBxdpStaff.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeBxdpStaff.rejected]: (state, action) => {
+    [removeBxdpStaff.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { newEventDay } from "../services/eventDays/newEventDay";
 
 export const createEvent = createAsyncThunk(
   "newEvent/createEventDay",
@@ -12,7 +11,7 @@ export const createEvent = createAsyncThunk(
   }
 );
 
-const newEventSlice = createSlice({
+const newEventDaySlice = createSlice({
   name: "newEvent",
   initialState: { eventDay: null, status: null },
 

@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { qualifiedOrgs } from "../../services/org/qualifiedOrgs";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getQualifiedOrgs = createAsyncThunk(
   "qualifiedOrgs/getQualifiedOrgs",
@@ -19,7 +18,7 @@ const getQualifiedOrgsSlice = createSlice({
   },
 
   extraReducers: {
-    [getQualifiedOrgs.pending]: (state, action) => {
+    [getQualifiedOrgs.pending]: (state) => {
       state.status = "loading";
     },
     [getQualifiedOrgs.fulfilled]: (state, { payload }) => {

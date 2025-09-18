@@ -44,7 +44,7 @@ const registerOrgSlice = createSlice({
   },
 
   extraReducers: {
-    [registerOrg.pending]: (state, action) => {
+    [registerOrg.pending]: (state) => {
       state.status = "loading";
     },
     [registerOrg.fulfilled]: (state, { payload }) => {
@@ -53,7 +53,7 @@ const registerOrgSlice = createSlice({
       cookie.set("orgId", payload.org_id);
 
     },
-    [registerOrg.rejected]: (state, action) => {
+    [registerOrg.rejected]: (state) => {
       state.status = "failed";
     },
   },

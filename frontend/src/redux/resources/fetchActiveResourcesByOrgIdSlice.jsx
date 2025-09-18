@@ -18,14 +18,14 @@ const getActiveResourcesByOrgIdSlice = createSlice({
   },
 
   extraReducers: {
-    [getActiveResourcesByOrgId.pending]: (state, action) => {
+    [getActiveResourcesByOrgId.pending]: (state) => {
       state.status = "loading";
     },
     [getActiveResourcesByOrgId.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.activeResourcesByOrg = payload;
     },
-    [getActiveResourcesByOrgId.rejected]: (state, action) => {
+    [getActiveResourcesByOrgId.rejected]: (state) => {
       state.status = "failed";
     },
   },

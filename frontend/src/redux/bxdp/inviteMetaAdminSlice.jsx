@@ -24,14 +24,14 @@ const metaAdminInviteStatusSlice = createSlice({
   },
 
   extraReducers: {
-    [metaAdminInviteStatus.pending]: (state, action) => {
+    [metaAdminInviteStatus.pending]: (state) => {
       state.status = "loading";
     },
     [metaAdminInviteStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.orgUserStatus = payload;
     },
-    [metaAdminInviteStatus.rejected]: (state, action) => {
+    [metaAdminInviteStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -1,8 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchAllTags } from "../../services/events/fetchAllTags";
 
-import setAuthToken from "../../utilities/setAuthToken";
-
 export const getAllTags = createAsyncThunk(
   "fetchAllTags/getAllTags",
 
@@ -32,7 +30,7 @@ const getAllTagsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllTags.pending]: (state, action) => {
+    [getAllTags.pending]: (state) => {
       state.status = "loading";
       state.error = null;
     },

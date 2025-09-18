@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { qualifiedEvents } from "../../services/events/qualifiedEvents";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getQualifiedEvents = createAsyncThunk(
   "qualifiedEvents/getQualifiedEvents",
@@ -18,14 +17,14 @@ const getQualifiedEventsSlice = createSlice({
   },
 
   extraReducers: {
-    [getQualifiedEvents.pending]: (state, action) => {
+    [getQualifiedEvents.pending]: (state) => {
       state.status = "loading";
     },
     [getQualifiedEvents.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.events = payload;
     },
-    [getQualifiedEvents.rejected]: (state, action) => {
+    [getQualifiedEvents.rejected]: (state) => {
       state.status = "failed";
     },
   },

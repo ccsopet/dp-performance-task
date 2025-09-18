@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchRecommendedEvents } from "../../services/events/fetchRecommendedEvents";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getRecommendedEvents = createAsyncThunk(
   "fetchRecommendedEvents/getRecommendedEvents",
@@ -19,7 +18,7 @@ const getRecommendedEventsSlice = createSlice({
   },
 
   extraReducers: {
-    [getRecommendedEvents.pending]: (state, action) => {
+    [getRecommendedEvents.pending]: (state) => {
       state.status = "loading";
     },
     [getRecommendedEvents.fulfilled]: (state, { payload }) => {

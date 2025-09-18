@@ -17,14 +17,14 @@ const removeSkillSlice = createSlice({
   },
 
   extraReducers: {
-    [removeSkill.pending]: (state, action) => {
+    [removeSkill.pending]: (state) => {
       state.status = "loading";
     },
     [removeSkill.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeSkill.rejected]: (state, action) => {
+    [removeSkill.rejected]: (state) => {
       state.status = "failed";
     },
   },

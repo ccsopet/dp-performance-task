@@ -10,7 +10,7 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: { globals: globals.browser },
     rules: {
-      "no-unused-vars": "off",
+      "no-unused-vars": "warn",
       // Relax rules to reduce noise and unblock CI
       "no-undef": "off",
       "no-empty": "off",

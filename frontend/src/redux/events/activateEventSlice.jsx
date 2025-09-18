@@ -18,14 +18,14 @@ const activateEventSlice = createSlice({
   },
 
   extraReduscers: {
-    [eventActiveStatus.pending]: (state, action) => {
+    [eventActiveStatus.pending]: (state) => {
       state.status = "loading";
     },
     [eventActiveStatus.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.eventStatus = payload;
     },
-    [eventActiveStatus.rejected]: (state, action) => {
+    [eventActiveStatus.rejected]: (state) => {
       state.status = "failed";
     },
   },

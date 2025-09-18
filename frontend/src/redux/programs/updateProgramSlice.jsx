@@ -53,14 +53,14 @@ const updateProgramSlice = createSlice({
   },
 
   extraReducers: {
-    [changeProgram.pending]: (state, action) => {
+    [changeProgram.pending]: (state) => {
       state.status = "loading";
     },
     [changeProgram.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.editStatus = payload;
     },
-    [changeProgram.rejected]: (state, action) => {
+    [changeProgram.rejected]: (state) => {
       state.status = "failed";
     },
   },

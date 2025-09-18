@@ -34,7 +34,7 @@ const updateCategorySlice = createSlice({
   },
 
   extraReducers: {
-    [editCategory.pending]: (state, action) => {
+    [editCategory.pending]: (state) => {
       state.status = "loading";
       state.error = null;
     },

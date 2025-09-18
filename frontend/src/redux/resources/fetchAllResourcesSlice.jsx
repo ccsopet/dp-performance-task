@@ -18,14 +18,14 @@ const getResourceListSlice = createSlice({
   },
 
   extraReducers: {
-    [getResourceList.pending]: (state, action) => {
+    [getResourceList.pending]: (state) => {
       state.status = "loading";
     },
     [getResourceList.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.resourceList = payload;
     },
-    [getResourceList.rejected]: (state, action) => {
+    [getResourceList.rejected]: (state) => {
       state.status = "failed";
     },
   },

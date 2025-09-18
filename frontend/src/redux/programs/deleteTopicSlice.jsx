@@ -17,14 +17,14 @@ const removeTopicSlice = createSlice({
   },
 
   extraReducers: {
-    [removeTopic.pending]: (state, action) => {
+    [removeTopic.pending]: (state) => {
       state.status = "loading";
     },
     [removeTopic.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [removeTopic.rejected]: (state, action) => {
+    [removeTopic.rejected]: (state) => {
       state.status = "failed";
     },
   },

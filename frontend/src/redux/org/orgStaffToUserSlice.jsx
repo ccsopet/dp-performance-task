@@ -17,14 +17,14 @@ const orgStaffToUserSlice = createSlice({
   },
 
   extraReducers: {
-    [changeStaffToUser.pending]: (state, action) => {
+    [changeStaffToUser.pending]: (state) => {
       state.status = "loading";
     },
     [changeStaffToUser.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeStaffToUser.rejected]: (state, action) => {
+    [changeStaffToUser.rejected]: (state) => {
       state.status = "failed";
     },
   },

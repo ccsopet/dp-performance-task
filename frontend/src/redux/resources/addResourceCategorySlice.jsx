@@ -23,14 +23,14 @@ const addResourceCategorySlice = createSlice({
   },
 
   extraReducers: {
-    [addCategoryToResource.pending]: (state, action) => {
+    [addCategoryToResource.pending]: (state) => {
       state.status = "loading";
     },
     [addCategoryToResource.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.addedCategory = payload;
     },
-    [addCategoryToResource.rejected]: (state, action) => {
+    [addCategoryToResource.rejected]: (state) => {
       state.status = "failed";
     },
   },

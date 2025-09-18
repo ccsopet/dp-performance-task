@@ -20,14 +20,14 @@ const getOrgByIdSlice = createSlice({
   initialState: { status: null, org: null },
 
   extraReducers: {
-    [getOrgById.pending]: (state, action) => {
+    [getOrgById.pending]: (state) => {
       state.status = "loading";
     },
     [getOrgById.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.org = payload;
     },
-    [getOrgById.rejected]: (state, action) => {
+    [getOrgById.rejected]: (state) => {
       state.status = "failed";
     },
   },

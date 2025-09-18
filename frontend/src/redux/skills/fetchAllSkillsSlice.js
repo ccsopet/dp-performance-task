@@ -22,14 +22,14 @@ const getAllSkillsSlice = createSlice({
   },
 
   extraReducers: {
-    [getAllSkills.pending]: (state, action) => {
+    [getAllSkills.pending]: (state) => {
       state.status = "loading";
     },
     [getAllSkills.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.skills = payload;
     },
-    [getAllSkills.rejected]: (state, action) => {
+    [getAllSkills.rejected]: (state) => {
       state.status = "failed";
     },
   },

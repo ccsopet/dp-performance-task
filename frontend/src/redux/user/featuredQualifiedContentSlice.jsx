@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { featuredQualifiedContent } from "../../services/user/featuredQualifiedContent";
-import setAuthToken from "../../utilities/setAuthToken";
 
 export const getFeaturedQualifiedContent = createAsyncThunk(
   "featuredQualifiedContent/getFeaturedQualifiedContent",
@@ -19,7 +18,7 @@ const getFeaturedQualifiedContentSlice = createSlice({
   },
 
   extraReducers: {
-    [getFeaturedQualifiedContent.pending]: (state, action) => {
+    [getFeaturedQualifiedContent.pending]: (state) => {
       state.status = "loading";
     },
     [getFeaturedQualifiedContent.fulfilled]: (state, { payload }) => {

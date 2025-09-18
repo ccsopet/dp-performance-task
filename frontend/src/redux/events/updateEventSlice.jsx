@@ -40,14 +40,14 @@ const updateEventSlice = createSlice({
   },
 
   extraReducers: {
-    [changeEvent.pending]: (state, action) => {
+    [changeEvent.pending]: (state) => {
       state.status = "loading";
     },
     [changeEvent.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.editStatus = payload;
     },
-    [changeEvent.rejected]: (state, action) => {
+    [changeEvent.rejected]: (state) => {
       state.status = "failed";
     },
   },

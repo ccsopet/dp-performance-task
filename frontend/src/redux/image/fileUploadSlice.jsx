@@ -18,14 +18,14 @@ const fileUploadSlice = createSlice({
   initialState: { status: null, event: null },
 
   extraReducers: {
-    [uploadFile.pending]: (state, action) => {
+    [uploadFile.pending]: (state) => {
       state.status = "loading...";
     },
     [uploadFile.fulfilled]: (state, action) => {
       state.status = "success";
       state.url = action.payload;
     },
-    [uploadFile.rejected]: (state, action) => {
+    [uploadFile.rejected]: (state) => {
       state.status = "failed";
     },
   },

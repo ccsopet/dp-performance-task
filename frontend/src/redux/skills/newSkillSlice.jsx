@@ -17,14 +17,14 @@ const newSkillSlice = createSlice({
   initialState: { skill: null, status: null },
 
   extraReducers: {
-    [createSkill.pending]: (state, action) => {
+    [createSkill.pending]: (state) => {
       state.status = "loading...";
     },
     [createSkill.fulfilled]: (state, action) => {
       state.status = "success";
       state.skill = action.payload;
     },
-    [createSkill.rejected]: (state, action) => {
+    [createSkill.rejected]: (state) => {
       state.status = "failed";
     },
   },

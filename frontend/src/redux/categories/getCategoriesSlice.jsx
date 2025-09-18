@@ -33,7 +33,7 @@ const getCategoriesSlice = createSlice({
   },
 
   extraReducers: {
-    [fetchCategories.pending]: (state, action) => {
+    [fetchCategories.pending]: (state) => {
       state.status = "loading";
       state.error = null;
     },

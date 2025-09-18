@@ -20,14 +20,14 @@ const rsvpSlice = createSlice({
   initialState: { status: null, rsvp: null },
 
   extraReducers: {
-    [newRSVP.pending]: (state, action) => {
+    [newRSVP.pending]: (state) => {
       state.status = "loading...";
     },
     [newRSVP.fulfilled]: (state, action) => {
       state.status = "success";
       state.rsvp = action.payload;
     },
-    [newRSVP.rejected]: (state, action) => {
+    [newRSVP.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -21,14 +21,14 @@ const newTopicSlice = createSlice({
   initialState: { status: null, topic: null },
 
   extraReducers: {
-    [createTopic.pending]: (state, action) => {
+    [createTopic.pending]: (state) => {
       state.status = "loading...";
     },
     [createTopic.fulfilled]: (state, action) => {
       state.status = "success";
       state.topic = action.payload;
     },
-    [createTopic.rejected]: (state, action) => {
+    [createTopic.rejected]: (state) => {
       state.status = "failed";
     },
   },

@@ -3,7 +3,7 @@ import { newTag } from "../../services/events/newTag";
 
 export const createTag= createAsyncThunk(
   "newTag/createTag",
-  async ({ name, description }) => {
+  async ({ name }) => {
     const data = newTag({
       name,
     });
@@ -16,14 +16,14 @@ const newTagSlice = createSlice({
   initialState: { tag: null, status: null },
 
   extraReducers: {
-    [createTag.pending]: (state, action) => {
+    [createTag.pending]: (state) => {
       state.status = "loading...";
     },
     [createTag.fulfilled]: (state, action) => {
       state.status = "success";
       state.tag = action.payload;
     },
-    [createTag.rejected]: (state, action) => {
+    [createTag.rejected]: (state) => {
       state.status = "failed";
     },
   },

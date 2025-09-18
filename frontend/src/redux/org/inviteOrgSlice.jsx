@@ -25,7 +25,7 @@ const orgInviteStatusSlice = createSlice({
   initialState: { isAuthenticated: null, status: null, user: null },
 
   extraReducers: {
-    [orgInviteStatus.pending]: (state, action) => {
+    [orgInviteStatus.pending]: (state) => {
       state.status = "loading...";
     },
     [orgInviteStatus.fulfilled]: (state, action) => {
@@ -33,7 +33,7 @@ const orgInviteStatusSlice = createSlice({
       state.orgStatus = action.payload;
       state.isAuthenticated = "true";
     },
-    [orgInviteStatus.rejected]: (state, action) => {
+    [orgInviteStatus.rejected]: (state) => {
       state.status = "failed";
       state.isAuthenticated = "false";
     },

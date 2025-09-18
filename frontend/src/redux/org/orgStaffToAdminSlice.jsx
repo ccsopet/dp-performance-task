@@ -17,14 +17,14 @@ const changeStaffToAdminSlice = createSlice({
   },
 
   extraReducers: {
-    [changeStaffToAdmin.pending]: (state, action) => {
+    [changeStaffToAdmin.pending]: (state) => {
       state.status = "loading";
     },
     [changeStaffToAdmin.fulfilled]: (state, { payload }) => {
       state.status = "success";
       state.conversionStatus = payload;
     },
-    [changeStaffToAdmin.rejected]: (state, action) => {
+    [changeStaffToAdmin.rejected]: (state) => {
       state.status = "failed";
     },
   },
