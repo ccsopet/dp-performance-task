@@ -21,7 +21,6 @@ export const Edit = ({formData, image, setFormData,handleClick }) => {
         url: `${apiDomain}/files`,
       }).then((res) => {
         return res;
-        alert(res)
       });
       setFormData({ ...formData, logo_url: result.data });
 

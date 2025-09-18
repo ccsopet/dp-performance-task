@@ -21,7 +21,6 @@ const FileUploader= ({setFile, errors, setErrors, type}) => {
         url: `${apiDomain}/files`,
       }).then((res) => {
         return res;
-        alert(res)
       });
       setFile(result.data);
       if (errors[type]) {

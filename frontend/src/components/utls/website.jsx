@@ -50,7 +50,7 @@ export const Website = ({ partner, handleSubmit,website,formData,setFormData,adm
           <h3 className="text-2xl xl:text-3xl font-semibold">
             Official Webiste
           </h3>
-          <a href={website} className="text-md md:text-xl  hover:text-tkh-brand-tangerine-5 transition ease-in-out duration-300" target="_blank">
+          <a href={website} className="text-md md:text-xl  hover:text-tkh-brand-tangerine-5 transition ease-in-out duration-300" target="_blank" rel="noopener noreferrer">
             {website}
           </a>
         </div>

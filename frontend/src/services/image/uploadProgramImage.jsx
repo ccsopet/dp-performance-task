@@ -7,7 +7,8 @@ export async function uploadProgramImageApi(
   uploadUrl
 ) {
   // return console.log({ fileName, fileType, selectedImage, uploadUrl });
-  const header = fileType === "jpg" || "jpeg" ? "image/jpeg" : "image/png";
+  const header =
+    fileType === "jpg" || fileType === "jpeg" ? "image/jpeg" : "image/png";
 
   const result = await axios({
     method: "PUT",

@@ -13,7 +13,6 @@ export async function fileUploader(
     headers: { "Content-Type": header },
   }).then((res) => {
     return res;
-    alert(res)
   });
   return result;
 }

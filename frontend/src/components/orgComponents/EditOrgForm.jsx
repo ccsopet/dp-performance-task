@@ -74,7 +74,10 @@ const EditOrgForm = ({
                 className="text-3xl rounded text-pink-500 text-tkh-grayscale-10"
                 value={formData.orgWebsite}
                 onChange={(e) => {
-                  if (e.target.value.includes("https" || "http")) {
+                  if (
+                    e.target.value.includes("https") ||
+                    e.target.value.includes("http")
+                  ) {
                     return setFormData({
                       ...formData,
                       orgWebsite: e.target.value.toLowerCase(),

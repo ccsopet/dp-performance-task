@@ -419,15 +419,6 @@ function BxdpDashboard() {
       alert(error.message) ;
     }
   };
-  
-  function handleCategoryFormRendering(event) {
-    event.preventDefault();
-    modalCategoryRendered ? isModalCategoryRendered(false) : isModalCategoryRendered(true);
-  }
- 
-
-
-
 
   function handleActiveButton(button) {
 

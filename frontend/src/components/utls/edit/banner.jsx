@@ -19,7 +19,6 @@ export const Edit = ({formData, image, setImage, setFormData,handleClick,setPrev
         url: `${apiDomain}/files`,
       }).then((res) => {
         return res;
-        alert(res)
       });
       setFormData({ ...formData, banner_url: result.data });
       setImage(result.data)

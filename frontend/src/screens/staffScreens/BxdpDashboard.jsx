@@ -687,10 +687,7 @@ function BxdpDashboard() {
     event.preventDefault();
     staffModalRendered ? isStaffModalRendered(false) : isStaffModalRendered(true);
   }
-  function handleStaffFormRendering(event) {
-    event.preventDefault();
-    staffModalRendered ? isStaffModalRendered(false) : isStaffModalRendered(true);
-  }
+  
   function handleRejectFormRendering(event){
     event.preventDefault();
     rejectModalRendered ? isRejectModalRendered(false) : isRejectModalRendered(true);

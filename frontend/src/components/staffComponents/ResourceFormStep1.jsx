@@ -40,7 +40,7 @@ export const AddResourceFormStep1 = ({
     const { name, value } = e.target;
     setResourceFormData({
       ...resourceFormData,
-      [name]: "true"? true : false
+      [name]: true
     });
     if (resourceErrors[name]) {
       setVideoErrors({

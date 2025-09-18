@@ -59,7 +59,7 @@ export const Location = ({ handleSubmit,location,partner,formData,setFormData,ad
               Location
             </h3>
           )}
-          <a className="text-md md:text-xl hover:text-tkh-brand-tangerine-5 transition ease-in-out duration-300" href={local} target="_blank">
+          <a className="text-md md:text-xl hover:text-tkh-brand-tangerine-5 transition ease-in-out duration-300" href={local} target="_blank" rel="noopener noreferrer">
               {location}
           </a>
         </div>
