@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build --base=/",
     "preview": "vite preview",
-    "docker:build": "docker build -f Dockerfile -t ${npm_package_name}:latest ."
+    "docker:build": "docker build -f Dockerfile -t ${npm_package_name}:latest .",
+    "lint": "eslint 'src/**/*.{js,jsx}'"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -54,6 +55,7 @@
     "yarn": "^1.22.19"
   },
   "devDependencies": {
+    "@eslint/js": "^9.35.0",
     "@tailwindcss/aspect-ratio": "^0.4.0",
     "@tailwindcss/forms": "^0.5.2",
     "@types/node": "^20.5.2",
@@ -61,6 +63,9 @@
     "@types/react-dom": "^18.0.6",
     "@vitejs/plugin-react": "^2.0.0",
     "autoprefixer": "^10.4.14",
+    "eslint": "^9.35.0",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.4.0",
     "postcss": "^8.4.21",
     "tailwindcss": "^3.2.7",
     "vite": "^3.0.0"
