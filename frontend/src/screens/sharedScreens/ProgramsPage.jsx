@@ -38,7 +38,6 @@ function ProgramsPage() {
     dispatch(getRecommendedPrograms({user_id}));
     dispatch(getQualifiedPrograms({user_id}));
     dispatch(getAllSkills({ userToken }));
-    setFilterdSkills(qualifiedPrograms)
   }, []);
   useEffect(() => {
     if (skillList?.status == "success") {
@@ -55,43 +54,40 @@ function ProgramsPage() {
       setIsSearchSubmitted(true);
       filterPrograms(currentSearchTerm);
     }
-    if (currentSearchTerm !== ""&& filterdSkills.length > 0) {
+    else if (currentSearchTerm !== ""&& filterdSkills.length > 0) {
       setIsSearchSubmitted(true);
       filterProgramsSkill(currentSearchTerm);
     }
-    if (currentSearchTerm == "" && filterdSkills.length > 0) {
+    else if (currentSearchTerm == "" && filterdSkills.length > 0) {
       setIsSearchSubmitted(true);
       skillFilter()
+    } else {
+      setIsSearchSubmitted(false);
     }
   };
 
   const filterPrograms = (searchTerm) => {
-    let tempArr = [];
+    const loweredSearchTerm = searchTerm.toLowerCase();
     const programs = qualifiedPrograms.filter((e) => {
-      if (e.name.toLowerCase().includes(searchTerm.toLowerCase())) {
-        tempArr.push(e);
-      }else if ( e.description.toLowerCase().includes(searchTerm.toLowerCase())){
-        tempArr.push(e);
-      }
+      return e.name.toLowerCase().includes(loweredSearchTerm) ||
+            e.description.toLowerCase().includes(loweredSearchTerm)
     });
 
-    return setFilteredPrograms(tempArr);
+    return setFilteredPrograms(programs);
   };
 
   const filterProgramsSkill = (searchTerm) => {
-    let data = filterdSkills.map(e=> e.label).toString()
-    let tempArr = [];
+    const filterdSkillNames = filterdSkills.map(e=> e.label.toLowerCase());
+
+    const loweredSearchTerm = searchTerm.toLowerCase();
     const programs = qualifiedPrograms.filter((e) => {
-      if (e.name.toLowerCase().includes(searchTerm.toLowerCase())) {
-        tempArr.push(e);
-      }else if ( e.description.toLowerCase().includes(searchTerm.toLowerCase())){
-        tempArr.push(e);
-      }
+      return e.name.toLowerCase().includes(loweredSearchTerm) ||
+             e.description.toLowerCase().includes(loweredSearchTerm)
     });
-    const programBySkill = tempArr
-      .filter((program) => !!program.skills
-      .map( e=> e.name).toString()
-      .includes(data)
+
+    const programBySkill = programs
+      .filter((program) => program.skills
+        .some( skill=> filterdSkillNames.includes(skill.name.toLowerCase()))
     )
     return setFilteredPrograms(programBySkill);
   };
