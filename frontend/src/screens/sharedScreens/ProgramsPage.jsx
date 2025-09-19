@@ -50,7 +50,7 @@ function ProgramsPage() {
 
   const handleSubmit = (program) => {
     program.preventDefault();
-    if (currentSearchTerm !== ""|| filterdSkills==null) {
+    if (currentSearchTerm !== "" && filterdSkills==null) {
       setIsSearchSubmitted(true);
       filterPrograms(currentSearchTerm);
     }
