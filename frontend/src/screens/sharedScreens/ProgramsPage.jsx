@@ -53,16 +53,15 @@ function ProgramsPage() {
     if (currentSearchTerm !== "" && filterdSkills==null) {
       setIsSearchSubmitted(true);
       filterPrograms(currentSearchTerm);
-    }
-    else if (currentSearchTerm !== ""&& filterdSkills.length > 0) {
+    } else if (currentSearchTerm == "" && filterdSkills==null) {
+      setIsSearchSubmitted(false);
+    } else if (currentSearchTerm !== ""&& filterdSkills.length > 0) {
       setIsSearchSubmitted(true);
       filterProgramsSkill(currentSearchTerm);
     }
     else if (currentSearchTerm == "" && filterdSkills.length > 0) {
       setIsSearchSubmitted(true);
       skillFilter()
-    } else {
-      setIsSearchSubmitted(false);
     }
   };
 
